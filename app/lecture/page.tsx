@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     type: 'website',
   },
+  twitter: {
+    card: 'summary',
+    title: '강의 | 휘신',
+    description: '프로그래밍 전문 강의를 제공하는 휘신입니다. 실무 중심의 체계적인 커리큘럼으로 여러분의 성장을 돕습니다.',
+  },
 };
 
 const courses = [
@@ -75,9 +80,9 @@ export default function LecturePage() {
 
       {/* 강의 소개 */}
       <section className="mb-12">
-        <Card className="bg-primary-50 border-primary-100">
+        <Card className="bg-gray-50 border-gray-200">
           <CardHeader>
-            <CardTitle className="text-2xl text-primary-700">강의 소개</CardTitle>
+            <CardTitle className="text-2xl font-bold text-gray-900">강의 소개</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-gray-700 leading-relaxed mb-4">
@@ -95,9 +100,9 @@ export default function LecturePage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">강의 특징</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {features.map((feature, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="border-gray-200 hover:border-gray-300 transition-colors">
               <CardHeader>
-                <CardTitle className="text-primary-500">{feature.title}</CardTitle>
+                <CardTitle className="text-xl font-semibold text-gray-900">{feature.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">{feature.description}</p>
@@ -112,23 +117,21 @@ export default function LecturePage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">과목 목록</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {courses.map((course, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="border-gray-200 hover:border-gray-300 transition-colors">
               <CardHeader>
                 <div className="flex items-start justify-between">
-                  <CardTitle className="text-xl">{course.title}</CardTitle>
-                  <Badge
-                    variant={course.level === '초급' ? 'secondary' : course.level === '중급' ? 'default' : 'destructive'}
-                  >
+                  <CardTitle className="text-xl font-semibold text-gray-900">{course.title}</CardTitle>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">
                     {course.level}
                   </Badge>
                 </div>
-                <CardDescription>{course.description}</CardDescription>
+                <CardDescription className="text-gray-600">{course.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-500 mb-2">주요 학습 주제</p>
+                <p className="text-sm font-semibold text-gray-900 mb-2">주요 학습 주제</p>
                 <div className="flex flex-wrap gap-2">
                   {course.topics.map((topic, topicIndex) => (
-                    <Badge key={topicIndex} variant="outline">
+                    <Badge key={topicIndex} variant="outline" className="text-gray-600 border-gray-300">
                       {topic}
                     </Badge>
                   ))}
@@ -142,27 +145,27 @@ export default function LecturePage() {
       {/* 커리큘럼 */}
       <section className="mb-12">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">커리큘럼 예시</h2>
-        <Card>
+        <Card className="border-gray-200">
           <CardHeader>
-            <CardTitle>웹 개발 기초 과정 (예시)</CardTitle>
-            <CardDescription>총 12주 과정</CardDescription>
+            <CardTitle className="text-xl font-semibold text-gray-900">웹 개발 기초 과정 (예시)</CardTitle>
+            <CardDescription className="text-gray-600">총 12주 과정</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              <div className="border-l-4 border-primary-500 pl-4">
-                <p className="font-medium text-gray-900">Week 1-3: HTML & CSS 기초</p>
+              <div className="border-l-4 border-gray-300 pl-4">
+                <p className="font-semibold text-gray-900">Week 1-3: HTML & CSS 기초</p>
                 <p className="text-sm text-gray-600">[세부 내용을 입력하세요]</p>
               </div>
-              <div className="border-l-4 border-primary-500 pl-4">
-                <p className="font-medium text-gray-900">Week 4-6: JavaScript 기초</p>
+              <div className="border-l-4 border-gray-300 pl-4">
+                <p className="font-semibold text-gray-900">Week 4-6: JavaScript 기초</p>
                 <p className="text-sm text-gray-600">[세부 내용을 입력하세요]</p>
               </div>
-              <div className="border-l-4 border-primary-500 pl-4">
-                <p className="font-medium text-gray-900">Week 7-9: JavaScript 심화</p>
+              <div className="border-l-4 border-gray-300 pl-4">
+                <p className="font-semibold text-gray-900">Week 7-9: JavaScript 심화</p>
                 <p className="text-sm text-gray-600">[세부 내용을 입력하세요]</p>
               </div>
-              <div className="border-l-4 border-primary-500 pl-4">
-                <p className="font-medium text-gray-900">Week 10-12: 프로젝트 실습</p>
+              <div className="border-l-4 border-gray-300 pl-4">
+                <p className="font-semibold text-gray-900">Week 10-12: 프로젝트 실습</p>
                 <p className="text-sm text-gray-600">[세부 내용을 입력하세요]</p>
               </div>
             </div>

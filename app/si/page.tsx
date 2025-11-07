@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     type: 'website',
   },
+  twitter: {
+    card: 'summary',
+    title: 'SI 사업 | 휘신',
+    description: '휘신의 시스템 통합(SI) 사업은 고객의 비즈니스 요구사항을 분석하고 최적의 IT 솔루션을 제공합니다.',
+  },
 };
 
 const services = [
@@ -60,9 +65,9 @@ export default function SIPage() {
 
       {/* SI 소개 */}
       <section className="mb-12">
-        <Card className="bg-primary-50 border-primary-100">
+        <Card className="bg-gray-50 border-gray-200">
           <CardHeader>
-            <CardTitle className="text-2xl text-primary-700">SI 사업 소개</CardTitle>
+            <CardTitle className="text-2xl font-bold text-gray-900">SI 사업 소개</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-gray-700 leading-relaxed mb-4">
@@ -80,15 +85,15 @@ export default function SIPage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">주요 서비스</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {services.map((service, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="border-gray-200 hover:border-gray-300 transition-colors">
               <CardHeader>
-                <CardTitle className="text-primary-500">{service.title}</CardTitle>
-                <CardDescription>{service.description}</CardDescription>
+                <CardTitle className="text-xl font-semibold text-gray-900">{service.title}</CardTitle>
+                <CardDescription className="text-gray-600">{service.description}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
                   {service.tags.map((tag, tagIndex) => (
-                    <Badge key={tagIndex} variant="secondary">
+                    <Badge key={tagIndex} variant="outline" className="text-gray-600 border-gray-300">
                       {tag}
                     </Badge>
                   ))}
@@ -104,15 +109,15 @@ export default function SIPage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">개발 프로세스</h2>
         <div className="space-y-4">
           {processSteps.map((process, index) => (
-            <Card key={index}>
+            <Card key={index} className="border-gray-200">
               <CardHeader>
                 <div className="flex items-center gap-4">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-500 text-white font-bold text-lg">
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 text-gray-900 font-bold text-lg">
                     {process.step}
                   </div>
                   <div>
-                    <CardTitle className="text-xl">{process.title}</CardTitle>
-                    <CardDescription className="mt-1">{process.description}</CardDescription>
+                    <CardTitle className="text-xl font-semibold text-gray-900">{process.title}</CardTitle>
+                    <CardDescription className="mt-1 text-gray-600">{process.description}</CardDescription>
                   </div>
                 </div>
               </CardHeader>
@@ -124,35 +129,35 @@ export default function SIPage() {
       {/* 기술 스택 */}
       <section className="mb-12">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">주요 기술 스택</h2>
-        <Card>
+        <Card className="border-gray-200">
           <CardContent className="pt-6">
             <div className="space-y-4">
               <div>
-                <p className="text-sm font-medium text-gray-500 mb-2">Frontend</p>
+                <p className="text-sm font-semibold text-gray-900 mb-2">Frontend</p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge>React</Badge>
-                  <Badge>Next.js</Badge>
-                  <Badge>TypeScript</Badge>
-                  <Badge>Tailwind CSS</Badge>
-                  <Badge>[기술을 추가하세요]</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">React</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">Next.js</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">TypeScript</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">Tailwind CSS</Badge>
+                  <Badge variant="outline" className="text-gray-400 border-gray-200">[기술을 추가하세요]</Badge>
                 </div>
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-500 mb-2">Backend</p>
+                <p className="text-sm font-semibold text-gray-900 mb-2">Backend</p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge>Node.js</Badge>
-                  <Badge>Python</Badge>
-                  <Badge>Java</Badge>
-                  <Badge>[기술을 추가하세요]</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">Node.js</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">Python</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">Java</Badge>
+                  <Badge variant="outline" className="text-gray-400 border-gray-200">[기술을 추가하세요]</Badge>
                 </div>
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-500 mb-2">Database</p>
+                <p className="text-sm font-semibold text-gray-900 mb-2">Database</p>
                 <div className="flex flex-wrap gap-2">
-                  <Badge>PostgreSQL</Badge>
-                  <Badge>MySQL</Badge>
-                  <Badge>MongoDB</Badge>
-                  <Badge>[기술을 추가하세요]</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">PostgreSQL</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">MySQL</Badge>
+                  <Badge variant="outline" className="text-gray-600 border-gray-300">MongoDB</Badge>
+                  <Badge variant="outline" className="text-gray-400 border-gray-200">[기술을 추가하세요]</Badge>
                 </div>
               </div>
             </div>

@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { User, Clock, MessageCircle, FileText } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: '과외 | 휘신',
@@ -13,6 +14,11 @@ export const metadata: Metadata = {
     siteName: '휘신',
     locale: 'ko_KR',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: '과외 | 휘신',
+    description: '1:1 맞춤형 프로그래밍 과외를 제공합니다. 개인의 수준과 목표에 맞춘 체계적인 학습 프로그램.',
   },
 };
 
@@ -39,24 +45,22 @@ const features = [
   {
     title: '1:1 맞춤 교육',
     description: '학생의 수준과 목표에 맞춘 개인별 커리큘럼',
-    icon: '👤',
   },
   {
     title: '유연한 시간',
     description: '학생의 스케줄에 맞춰 조정 가능한 수업 시간',
-    icon: '⏰',
   },
   {
     title: '실시간 피드백',
     description: '즉각적인 코드 리뷰와 개선 방향 제시',
-    icon: '💬',
   },
   {
     title: '과제 관리',
     description: '체계적인 과제 제출 및 피드백 시스템',
-    icon: '📝',
   },
 ];
+
+const featureIcons = [User, Clock, MessageCircle, FileText];
 
 const targetStudents = [
   {
@@ -90,9 +94,9 @@ export default function TutoringPage() {
 
       {/* 과외 소개 */}
       <section className="mb-12">
-        <Card className="bg-primary-50 border-primary-100">
+        <Card className="bg-gray-50 border-gray-200">
           <CardHeader>
-            <CardTitle className="text-2xl text-primary-700">과외 소개</CardTitle>
+            <CardTitle className="text-2xl font-bold text-gray-900">과외 소개</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-gray-700 leading-relaxed mb-4">
@@ -110,19 +114,22 @@ export default function TutoringPage() {
       <section className="mb-12">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">과외 특징</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {features.map((feature, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="flex items-center gap-3">
-                  <span className="text-3xl">{feature.icon}</span>
-                  <CardTitle className="text-primary-500">{feature.title}</CardTitle>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+          {features.map((feature, index) => {
+            const Icon = featureIcons[index];
+            return (
+              <Card key={index} className="border-gray-200 hover:border-gray-300 transition-colors">
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <Icon className="w-5 h-5 text-gray-400" />
+                    <CardTitle className="text-xl font-semibold text-gray-900">{feature.title}</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600">{feature.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
@@ -131,9 +138,9 @@ export default function TutoringPage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">수강 대상</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {targetStudents.map((target, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="border-gray-200 hover:border-gray-300 transition-colors">
               <CardHeader>
-                <CardTitle className="text-xl">{target.title}</CardTitle>
+                <CardTitle className="text-xl font-semibold text-gray-900">{target.title}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">{target.description}</p>
@@ -148,14 +155,14 @@ export default function TutoringPage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">과외 과목</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {subjects.map((subject, index) => (
-            <Card key={index}>
+            <Card key={index} className="border-gray-200">
               <CardHeader>
-                <CardTitle className="text-primary-500">{subject.category}</CardTitle>
+                <CardTitle className="text-xl font-semibold text-gray-900">{subject.category}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
                   {subject.topics.map((topic, topicIndex) => (
-                    <Badge key={topicIndex} variant="secondary">
+                    <Badge key={topicIndex} variant="outline" className="text-gray-600 border-gray-300">
                       {topic}
                     </Badge>
                   ))}
@@ -169,42 +176,42 @@ export default function TutoringPage() {
       {/* 진행 방식 */}
       <section className="mb-12">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">진행 방식</h2>
-        <Card>
+        <Card className="border-gray-200">
           <CardContent className="pt-6">
             <div className="space-y-6">
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center font-bold">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 text-gray-900 flex items-center justify-center font-bold">
                   1
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-1">상담 및 목표 설정</p>
+                  <p className="font-semibold text-gray-900 mb-1">상담 및 목표 설정</p>
                   <p className="text-sm text-gray-600">[세부 내용을 입력하세요. 예: 학생의 현재 수준과 목표를 파악하여 맞춤형 커리큘럼 설계]</p>
                 </div>
               </div>
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center font-bold">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 text-gray-900 flex items-center justify-center font-bold">
                   2
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-1">기초 개념 학습</p>
+                  <p className="font-semibold text-gray-900 mb-1">기초 개념 학습</p>
                   <p className="text-sm text-gray-600">[세부 내용을 입력하세요. 예: 이론 설명과 함께 실습을 통한 개념 이해]</p>
                 </div>
               </div>
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center font-bold">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 text-gray-900 flex items-center justify-center font-bold">
                   3
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-1">실전 문제 풀이</p>
+                  <p className="font-semibold text-gray-900 mb-1">실전 문제 풀이</p>
                   <p className="text-sm text-gray-600">[세부 내용을 입력하세요. 예: 다양한 난이도의 문제를 풀며 실력 향상]</p>
                 </div>
               </div>
               <div className="flex gap-4">
-                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center font-bold">
+                <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gray-100 text-gray-900 flex items-center justify-center font-bold">
                   4
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 mb-1">프로젝트 실습</p>
+                  <p className="font-semibold text-gray-900 mb-1">프로젝트 실습</p>
                   <p className="text-sm text-gray-600">[세부 내용을 입력하세요. 예: 실제 프로젝트를 진행하며 포트폴리오 완성]</p>
                 </div>
               </div>

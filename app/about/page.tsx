@@ -15,6 +15,11 @@ export const metadata: Metadata = {
     locale: 'ko_KR',
     type: 'website',
   },
+  twitter: {
+    card: 'summary',
+    title: '회사소개 | 휘신',
+    description: '휘신은 혁신적인 IT 솔루션과 전문 프로그래밍 교육을 제공하는 기업입니다.',
+  },
 };
 
 export default function AboutPage() {
@@ -66,9 +71,9 @@ export default function AboutPage() {
       <section className="mb-12">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">비전 & 미션</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <Card>
+          <Card className="border-gray-200">
             <CardHeader>
-              <CardTitle className="text-primary-500">비전</CardTitle>
+              <CardTitle className="text-xl font-semibold text-gray-900">비전</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-600 leading-relaxed">
@@ -76,9 +81,9 @@ export default function AboutPage() {
               </p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-gray-200">
             <CardHeader>
-              <CardTitle className="text-primary-500">미션</CardTitle>
+              <CardTitle className="text-xl font-semibold text-gray-900">미션</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-600 leading-relaxed">
@@ -114,9 +119,9 @@ export default function AboutPage() {
         <h2 className="text-3xl font-bold text-gray-900 mb-6">사업 영역</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {COMPANY_INFO.businessTypes.map((type, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+            <Card key={index} className="border-gray-200 hover:border-gray-300 transition-colors">
               <CardHeader>
-                <CardTitle className="text-primary-500">{type}</CardTitle>
+                <CardTitle className="text-xl font-semibold text-gray-900">{type}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600">

@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { COMPANY_INFO } from '@/lib/constants';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { Phone, Mail, MapPin, Map, Train, Bus, Car } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: '연락처 | 휘신',
@@ -14,6 +15,11 @@ export const metadata: Metadata = {
     siteName: '휘신',
     locale: 'ko_KR',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: '연락처 | 휘신',
+    description: '휘신에 문의하시거나 방문하실 때 필요한 연락처 정보를 확인하세요.',
   },
 };
 
@@ -35,22 +41,20 @@ export default function ContactPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-6">연락처 정보</h2>
 
           {/* 전화 */}
-          <Card className="hover:shadow-lg transition-shadow">
+          <Card className="border-gray-200 hover:border-gray-300 transition-colors">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-100">
-                  <span className="text-2xl">📞</span>
-                </div>
+                <Phone className="w-5 h-5 text-gray-400" />
                 <div>
-                  <CardTitle className="text-lg">전화</CardTitle>
-                  <CardDescription>평일 09:00 - 18:00</CardDescription>
+                  <CardTitle className="text-lg font-semibold text-gray-900">전화</CardTitle>
+                  <CardDescription className="text-sm">평일 09:00 - 18:00</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
               <a
                 href={`tel:${COMPANY_INFO.phone}`}
-                className="text-primary-500 hover:text-primary-600 font-medium text-lg"
+                className="text-gray-900 hover:text-gray-600 font-medium text-lg transition-colors"
               >
                 {COMPANY_INFO.phone}
               </a>
@@ -58,22 +62,20 @@ export default function ContactPage() {
           </Card>
 
           {/* 이메일 */}
-          <Card className="hover:shadow-lg transition-shadow">
+          <Card className="border-gray-200 hover:border-gray-300 transition-colors">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-100">
-                  <span className="text-2xl">📧</span>
-                </div>
+                <Mail className="w-5 h-5 text-gray-400" />
                 <div>
-                  <CardTitle className="text-lg">이메일</CardTitle>
-                  <CardDescription>24시간 문의 가능</CardDescription>
+                  <CardTitle className="text-lg font-semibold text-gray-900">이메일</CardTitle>
+                  <CardDescription className="text-sm">24시간 문의 가능</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent>
               <a
                 href={`mailto:${COMPANY_INFO.email}`}
-                className="text-primary-500 hover:text-primary-600 font-medium text-lg break-all"
+                className="text-gray-900 hover:text-gray-600 font-medium text-lg break-all transition-colors"
               >
                 {COMPANY_INFO.email}
               </a>
@@ -81,15 +83,13 @@ export default function ContactPage() {
           </Card>
 
           {/* 주소 */}
-          <Card className="hover:shadow-lg transition-shadow">
+          <Card className="border-gray-200 hover:border-gray-300 transition-colors">
             <CardHeader>
               <div className="flex items-center gap-3">
-                <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary-100">
-                  <span className="text-2xl">📍</span>
-                </div>
+                <MapPin className="w-5 h-5 text-gray-400" />
                 <div>
-                  <CardTitle className="text-lg">주소</CardTitle>
-                  <CardDescription>방문 전 사전 연락 부탁드립니다</CardDescription>
+                  <CardTitle className="text-lg font-semibold text-gray-900">주소</CardTitle>
+                  <CardDescription className="text-sm">방문 전 사전 연락 부탁드립니다</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -127,15 +127,15 @@ export default function ContactPage() {
           <h2 className="text-2xl font-bold text-gray-900 mb-6">오시는 길</h2>
 
           {/* 지도 placeholder */}
-          <Card>
+          <Card className="border-gray-200">
             <CardContent className="p-0">
-              <div className="w-full h-[400px] bg-gray-200 flex items-center justify-center rounded-lg">
+              <div className="w-full h-[400px] bg-gray-100 flex items-center justify-center rounded-lg">
                 <div className="text-center p-6">
-                  <span className="text-6xl mb-4 block">🗺️</span>
-                  <p className="text-gray-600 font-medium">
+                  <Map className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+                  <p className="text-gray-500 font-medium">
                     구글 지도가 여기에 표시됩니다
                   </p>
-                  <p className="text-sm text-gray-500 mt-2">
+                  <p className="text-sm text-gray-400 mt-2">
                     [Google Maps iframe을 추가하세요]
                   </p>
                 </div>
@@ -144,22 +144,31 @@ export default function ContactPage() {
           </Card>
 
           {/* 찾아오시는 방법 */}
-          <Card>
+          <Card className="border-gray-200">
             <CardHeader>
-              <CardTitle>대중교통 이용 안내</CardTitle>
+              <CardTitle className="text-lg font-semibold text-gray-900">대중교통 이용 안내</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
-              <div>
-                <p className="font-medium text-gray-900 mb-1">🚇 지하철</p>
-                <p className="text-sm text-gray-600">[지하철 이용 방법을 입력하세요]</p>
+            <CardContent className="space-y-4">
+              <div className="flex gap-3">
+                <Train className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-gray-900 mb-1">지하철</p>
+                  <p className="text-sm text-gray-600">[지하철 이용 방법을 입력하세요]</p>
+                </div>
               </div>
-              <div>
-                <p className="font-medium text-gray-900 mb-1">🚌 버스</p>
-                <p className="text-sm text-gray-600">[버스 이용 방법을 입력하세요]</p>
+              <div className="flex gap-3">
+                <Bus className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-gray-900 mb-1">버스</p>
+                  <p className="text-sm text-gray-600">[버스 이용 방법을 입력하세요]</p>
+                </div>
               </div>
-              <div>
-                <p className="font-medium text-gray-900 mb-1">🚗 자가용</p>
-                <p className="text-sm text-gray-600">[자가용 이용 방법 및 주차 안내를 입력하세요]</p>
+              <div className="flex gap-3">
+                <Car className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-medium text-gray-900 mb-1">자가용</p>
+                  <p className="text-sm text-gray-600">[자가용 이용 방법 및 주차 안내를 입력하세요]</p>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -170,10 +179,10 @@ export default function ContactPage() {
       <ContactForm />
 
       {/* 안내 메시지 */}
-      <Card className="bg-primary-50 border-primary-100">
+      <Card className="bg-gray-50 border-gray-200">
         <CardContent className="pt-6">
-          <p className="text-gray-700 leading-relaxed text-center">
-            <span className="font-medium text-primary-700">영업시간:</span> 평일 09:00 - 18:00 (주말 및 공휴일 휴무)
+          <p className="text-gray-600 leading-relaxed text-center">
+            <span className="font-semibold text-gray-900">영업시간:</span> 평일 09:00 - 18:00 (주말 및 공휴일 휴무)
             <br />
             빠른 답변을 원하시면 이메일로 문의해 주세요.
           </p>
